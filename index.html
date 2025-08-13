@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F3FG — Fit Three For Girls</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="https://www.gstatic.com/firebasejs/10.6.0/firebase-app.js"></script>
+<script type="module" src="https://www.gstatic.com/firebasejs/10.6.0/firebase-database.js"></script>
+<script type="module" src="https://www.gstatic.com/firebasejs/10.6.0/firebase-auth.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script defer type="module" src="script.js"></script>
+</head>
+<body>
+
+<header>
+  <h1>F3FG — Fit Three For Girls</h1>
+  <button onclick="hostLogin()">Host Login</button>
+</header>
+
+<main class="container dashboard">
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="devotional">📖 Devotional</button>
+    <button class="tab-btn" data-tab="prayerwall">✿ Prayer Wall</button>
+    <button class="tab-btn" data-tab="social">👭 Social Feed</button>
+    <button class="tab-btn" data-tab="wellness">🌿 Wellness</button>
+    <button class="tab-btn" data-tab="journal">📝 Journal</button>
+    <button class="tab-btn" data-tab="progress">🏅 Progress</button>
+  </div>
+
+  <div class="tab-content active" id="devotional">
+    <div class="card">
+      <h2>Daily Devotional</h2>
+      <p id="devotional-text"></p>
+      <button onclick="recordCompletion(currentUserId,'devotionalsCompleted')">Mark Completed</button>
+    </div>
+  </div>
+
+  <div class="tab-content" id="prayerwall">
+    <div class="card">
+      <h2>Prayer Wall</h2>
+      <input id="prayer-user" placeholder="Your Name">
+      <textarea id="prayer-input" placeholder="Share a prayer or encouragement"></textarea>
+      <button onclick="postPrayerFirebase()">Post</button>
+      <div id="prayer-posts"></div>
+    </div>
+  </div>
+
+  <div class="tab-content" id="social">
+    <div class="card">
+      <h2>Social Feed</h2>
+      <input id="social-user" placeholder="Your Name">
+      <textarea id="social-input" placeholder="Share a post"></textarea>
+      <button onclick="postSocialFirebase()">Post</button>
+      <div id="social-posts"></div>
+    </div>
+  </div>
+
+  <div class="tab-content" id="wellness">
+    <div class="card">
+      <h2>Wellness & Video Challenges</h2>
+      <div id="video-challenges"></div>
+      <div id="habit-list"></div>
+      <div id="wellness-resources"></div>
+    </div>
+  </div>
+
+  <div class="tab-content" id="journal">
+    <div class="card">
+      <h2>Personal Journal</h2>
+      <input id="journal-user" placeholder="Your Name">
+      <textarea id="journal-entry" placeholder="Write your thoughts..."></textarea>
+      <button onclick="saveJournalFirebase()">Save Entry</button>
+      <div id="journal-list"></div>
+    </div>
+  </div>
+
+  <div class="tab-content" id="progress">
+    <div class="card">
+      <h2>Your Badges</h2>
+      <div id="badge-list"></div>
+      <h2>Weekly Progress</h2>
+      <canvas id="progressChart" width="400" height="200"></canvas>
+    </div>
+  </div>
+
+  <div id="host-panel" style="display:none;">
+    <h2>Host Control Panel</h2>
+    <div class="card">
+      <h3>Edit Daily Devotional</h3>
+      <textarea id="host-devotional" placeholder="Enter new devotional"></textarea>
+      <button onclick="updateDevotionalFirebase()">Update Devotional</button>
+    </div>
+
+    <div class="card">
+      <h3>Add Weekly Video Challenge</h3>
+      <input id="host-video-title" placeholder="Video Title">
+      <input id="host-video-url" placeholder="YouTube URL">
+      <button onclick="addVideoChallengeFirebase()">Add Video</button>
+    </div>
+
+    <div class="card">
+      <h3>Add Healthy Habit</h3>
+      <input id="host-habit-name" placeholder="Habit Name">
+      <button onclick="addHabitFirebase()">Add Habit</button>
+    </div>
+
+    <div class="card">
+      <h3>Add Wellness Resource</h3>
+      <input id="host-resource-name" placeholder="Resource Name">
+      <input id="host-resource-url" placeholder="Resource URL">
+      <button onclick="addResourceFirebase()">Add Resource</button>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  © 2025 F3FG – Fit Three For Girls • All rights reserved
+</footer>
+
+</body>
+</html>

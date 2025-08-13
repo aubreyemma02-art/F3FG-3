@@ -1,0 +1,8 @@
+body { font-family:sans-serif; margin:0; padding:16px; background:#fdf6f9; }
+.container { max-width:800px; margin:auto; }
+.card { background:white; padding:16px; margin-bottom:16px; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.1); }
+.tabs { display:flex; gap:8px; margin-bottom:16px; }
+.tab-btn { padding:8px 12px; cursor:pointer; border:none; background:#eee; border-radius:4px; }
+.tab-btn.active { background:#d8b4fe; color:white; }
+.tab-content { display:none; }
+.tab-content.active { display:block; }
